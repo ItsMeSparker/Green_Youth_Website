@@ -224,7 +224,7 @@ function About_Us() {
               <h2 style={{color:'#FFFFFF', fontSize:'20px', fontWeight:'400px', lineHeight: '24px', margin: 0}}>2022</h2>
             </div>
             
-            <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7%', width: '90%', maxWidth: '1280px', margin: '48px auto 90px'}}>
+            <div className = "about-timeline">
                 <div style = {{...styles.timeline_card_1, flexDirection: 'column', alignItems: 'flex-end'}}>
                     <div style = {styles.timeline_picture_container}>
                     <img
@@ -260,7 +260,7 @@ combat erosion and protect biodiversity.</h2>
               <h2 style={{color:'#FFFFFF', fontSize:'20px', fontWeight:'400px', lineHeight: '24px', margin: 0}}>2023</h2>
             </div>
             
-            <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7%', width: '90%', maxWidth: '1280px', margin: '48px auto 90px'}}>
+            <div className = "about-timeline">
                 <div style = {{...styles.timeline_card_1, flexDirection: 'column', alignItems: 'flex-end'}}>
                     <div style = {styles.timeline_picture_container}>
                     <img
@@ -294,7 +294,7 @@ combat erosion and protect biodiversity.</h2>
               <div style = {styles.year_bubble}>
                 <h2 style={{color:'#FFFFFF', fontSize:'20px', fontWeight:'400px', lineHeight: '24px', margin: 0}}>2024</h2>
               </div>
-              <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7%', width: '90%', maxWidth: '1280px', margin: '48px auto'}}>
+              <div className = "about-timeline">
                 <div style = {{...styles.timeline_card_2}}>
                   <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'left'}}>Kid's Day</h2>
                   <h2 style={{...styles.timeline_head, color: '#3F4A3E', textAlign: 'left'}}>Eco-education through play for the
@@ -312,7 +312,7 @@ combat erosion and protect biodiversity.</h2>
                   />
                 </div>
 
-                <div style = {{...styles.timeline_card_2, backgroundColor: '#EFDEE14D'}}>
+                <div style = {{...styles.timeline_card_2, backgroundColor: '#EFDEE1'}}>
                   <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'left'}}>Green to Go Summit</h2>
                   <h2 style={{...styles.timeline_head, color: '#3F4A3E', textAlign: 'left'}}>Eco-education through play for the
                   youngest generation of Earth defenders.</h2>
@@ -321,7 +321,7 @@ combat erosion and protect biodiversity.</h2>
                   />
                   </div>
               </div>
-              <div style={{display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '7%', width: '90%', maxWidth: '1280px', margin: '48px auto'}}>
+              <div className = "about-timeline">
                 <div style = {{...styles.timeline_card_2, backgroundColor: '#FFFFFF'}}>
                   <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'left'}}>UNESCAP Exhibition</h2>
                   <h2 style={{...styles.timeline_head, color: '#3F4A3E', textAlign: 'left'}}>Presenting youth-led climate data at the
@@ -463,8 +463,9 @@ const styles = {
     borderWidth: '1px',
     BorderStyle: 'solid',
     borderColor: '#006D441A',
-    backgroundColor: '#FFFFFFB2',
+    backgroundColor: '#FFFFFF',
     padding: '24px',
+    margin: '10px'
   },
   timeline_card_2: {
     display: 'flex',
@@ -476,10 +477,11 @@ const styles = {
     alignItems: 'flex-start',
     borderRadius: '12px',
     borderWidth: '1px',
-    BorderStyle: 'solid',
+    borderStyle: 'solid',
     borderColor: '#006D441A',
-    backgroundColor: '#FFFFFFB2',
+    backgroundColor: '#FFFFFF',
     padding: '24px',
+    margin: '8px',
   },
   timeline_picture_container: {
     width: '100%',

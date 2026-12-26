@@ -375,6 +375,17 @@ div.green_round_frame {
   gap: 8px
 }
 
+.about-timeline{
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  gap: 7%;
+  width: 90%;
+  max-width: '1280px';
+  margin: 48px auto;
+}
+
 .mission-and-vision {
   padding: 40px 8%;
   display: flex;
@@ -781,6 +792,10 @@ div.green_round_frame {
 
   .about-detail-card > div:last-child > div {
     flex: 1 1 70px;
+  }
+
+  .about-timeline{
+    flex-direction: column;
   }
 
   .what-we-do-page > div:nth-child(2) {
