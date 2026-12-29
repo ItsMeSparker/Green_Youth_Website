@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Header from "./Header";
 import './index.css';
 import Rocket from './assets/Rocket.png';
 import ShakeHand from './assets/ShakeHand.png';
@@ -10,18 +8,69 @@ import Earth from './assets/Earth.png'
 import More_Group from './assets/pillars-icon/more_group.png'
 import More_Edit from './assets/pillars-icon/more_edit.png'
 import Team from './assets/pillars-icon/team.png'
+//BKK Ranger
 import Chad from './assets/ChadChat.jpg'
+import JomQuan from './assets/JomQuan.png'
+import Chad3 from './assets/Chad3.png'
+import Chad4 from './assets/Chad4.png'
+
+//Mangrove
 import Assemble from './assets/Assemble.jpg'
+import Assemble2 from './assets/Assemble2.png'
+import Assemble3 from './assets/Assemble3.png'
+import Assemble4 from './assets/Assemble4.png'
+
+//Climate Circle
 import climate_circle from './assets/climate_circle.png'
+import climate_circle2 from './assets/climate_circle2.png'
+import climate_circle3 from './assets/climate_circle3.png'
+import climate_circle4 from './assets/climate_circle4.png'
+
+//Kid's Day
 import kids_day from './assets/kids_day.png'
+import kids_day2 from './assets/kids_day2.png'
+import kids_day3 from './assets/kids_day3.png'
+import kids_day4 from './assets/kids_day4.png'
+
+//Greenify Career
 import greenify_career from './assets/greenify_career.png'
+import greenify_career2 from './assets/greenify_career2.png'
+import greenify_career3 from './assets/greenify_career3.png'
+
+//Green to go Summit
 import gathering from './assets/gathering.png'
+import gathering2 from './assets/gathering2.png'
+import gathering3 from './assets/gathering3.png'
+import gathering4 from './assets/gathering4.png'
+
 import climate_education from './assets/climate_education.png'
-import { alignItems, borderColor, borderRadius, boxSizing, display, flexShrink, justifyContent, maxWidth, minHeight } from '@mui/system';
-import { BorderStyle } from '@mui/icons-material';
 
 function About_Us() {
-    const [count, setCount] = useState(0);
+    const [selectedEvent, setSelectedEvent] = useState(null);
+    const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+
+    const openEvent = (event) => {
+      setSelectedEvent(event);
+      setActivePhotoIndex(0);
+    }
+
+    const closeEvent = () => {
+      setSelectedEvent(null);
+      setActivePhotoIndex(0);
+    }
+
+    const nextPhoto = () => {
+      setActivePhotoIndex((previousIndex) =>
+      (previousIndex + 1) % selectedEvent.photos.length
+      );
+    }
+
+    const previousPhoto = () => {
+      setActivePhotoIndex((previousIndex) => 
+        (previousIndex - 1 + selectedEvent.photos.length)
+        % selectedEvent.photos.length
+      );
+    }
 
   return (
     <>
@@ -162,6 +211,7 @@ function About_Us() {
                           src = {More_Edit}
                           alt = "More_Edit"
                           style={{ width: '50%', height: 'auto', display: 'block' }}
+
                         />
                     </div>
                     <h3 style = {{color: '#006B2D', textAlign: 'left'}}>
@@ -227,9 +277,19 @@ function About_Us() {
             <div className = "about-timeline">
                 <div style = {{...styles.timeline_card_1, flexDirection: 'column', alignItems: 'flex-end'}}>
                     <div style = {styles.timeline_picture_container}>
-                    <img
-                      src = {Chad} alt = "ChadChat" style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px'}}
-                    />
+                      <button
+                        type = "button"
+                        className="timeline-image-trigger"
+                        onClick={() => openEvent(events.bkkRanger)}
+                        aria-label="View BKK Ranger event details"
+                      >
+                        <img
+                          src = {Chad} alt = "ChadChat"
+                        />
+                        <div style = {styles.timeline_click_to_view}>
+                            <p style = {styles.timeline_click_to_view_text}>Click to View</p>
+                      </div>
+                      </button>
                     </div>
                     <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'right'}}>BKK Ranger</h2>
                     <h2 style={{...styles.timeline_head, color: '#675B5E', textAlign: 'right'}}>August 2022</h2>
@@ -241,9 +301,19 @@ function About_Us() {
                 </div>
                 <div style = {{...styles.timeline_card_1, flexDirection: 'column', alignItems: 'flex-start'}}>
                  <div style = {styles.timeline_picture_container}>
-                 <img
-                    src = {Assemble} alt = "Assemble" style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px'}}
-                  />
+                  <button
+                        type = "button"
+                        className="timeline-image-trigger"
+                        onClick={() => openEvent(events.mangrove)}
+                        aria-label="View Mangrove Planting event details"
+                      >
+                  <img
+                      src = {Assemble} alt = "Mangrove Planting Event"
+                    />
+                    <div style = {styles.timeline_click_to_view}>
+                            <p style = {styles.timeline_click_to_view_text}>Click to View</p>
+                      </div>
+                  </button>
                   </div>
                   <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'left'}}>Mangrove Planting</h2>
                     <h2 style={{...styles.timeline_head, color: '#675B5E', textAlign: 'left'}}>October 2022</h2>
@@ -276,9 +346,19 @@ combat erosion and protect biodiversity.</h2>
                 </div>
                 <div style = {{...styles.timeline_card_1, flexDirection: 'column', alignItems: 'flex-start'}}>
                  <div style = {styles.timeline_picture_container}>
-                 <img
-                    src = {climate_circle} alt = "climate_circle" style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px'}}
-                  />
+                  <button
+                        type = "button"
+                        className="timeline-image-trigger"
+                        onClick={() => openEvent(events.climateCircle)}
+                        aria-label="View Youth Climate Circle event details"
+                      >
+                  <img
+                      src = {climate_circle} alt = "Youth Climate Circle event"
+                    />
+                    <div style = {styles.timeline_click_to_view}>
+                            <p style = {styles.timeline_click_to_view_text}>Click to View</p>
+                      </div>
+                  </button>
                   </div>
                   <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'left'}}>Youth Climate Circle</h2>
                     <h2 style={{...styles.timeline_head, color: '#3F4A3E', textAlign: 'left'}}>Monthly SessionsMonthly SessionsMonthly Sessions</h2>
@@ -299,26 +379,55 @@ combat erosion and protect biodiversity.</h2>
                   <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'left'}}>Kid's Day</h2>
                   <h2 style={{...styles.timeline_head, color: '#3F4A3E', textAlign: 'left'}}>Eco-education through play for the
                     youngest generation of Earth defenders.</h2>
-                  <img
-                    src = {kids_day} alt = "kids_day" style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px'}}
-                  />
+                  <button
+                        type = "button"
+                        className="timeline-image-trigger"
+                        onClick={() => openEvent(events.kids_Day)}
+                        aria-label="View Kid's Day details"
+                      >
+                    <img
+                      src = {kids_day} alt = "Kid's Day"
+                    />
+                    <div style = {styles.timeline_click_to_view}>
+                            <p style = {styles.timeline_click_to_view_text}>Click to View</p>
+                      </div>
+                  </button>
                 </div>
                 <div style = {{...styles.timeline_card_2, backgroundColor: '#FFFFFF'}}> 
                   <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'left'}}>Greenify Your Career</h2>
                   <h2 style={{...styles.timeline_head, color: '#3F4A3E', textAlign: 'left'}}>Bridging the gap between students and
                   the burgeoning green economy.</h2>
+                  <button
+                        type = "button"
+                        className="timeline-image-trigger"
+                        onClick={() => openEvent(events.greenify_your_career)}
+                        aria-label="View Greenify Your Career details"
+                      >
                   <img
-                    src = {greenify_career} alt = "greenify_career" style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px'}}
+                    src = {greenify_career} alt = "Greenify Your Career"
                   />
+                  <div style = {styles.timeline_click_to_view}>
+                            <p style = {styles.timeline_click_to_view_text}>Click to View</p>
+                      </div>
+                  </button>
                 </div>
 
                 <div style = {{...styles.timeline_card_2, backgroundColor: '#EFDEE1'}}>
                   <h2 style={{...styles.timeline_head, color: '#006B2D', textAlign: 'left'}}>Green to Go Summit</h2>
-                  <h2 style={{...styles.timeline_head, color: '#3F4A3E', textAlign: 'left'}}>Eco-education through play for the
-                  youngest generation of Earth defenders.</h2>
-                  <img
-                    src = {gathering} alt = "gathering" style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px'}}
-                  />
+                  <h2 style={{...styles.timeline_head, color: '#3F4A3E', textAlign: 'left'}}>Empower youth in Bangkok through creative spaces, urban innovation workshops, live music performances, and creative showcases</h2>
+                  <button
+                        type = "button"
+                        className="timeline-image-trigger"
+                        onClick={() => openEvent(events.green_to_go_summit)}
+                        aria-label="View Green To Go Summit details"
+                      >
+                    <img
+                      src = {gathering} alt = "Green To Go Summit"
+                    />
+                    <div style = {styles.timeline_click_to_view}>
+                            <p style = {styles.timeline_click_to_view_text}>Click to View</p>
+                      </div>
+                  </button>
                   </div>
               </div>
               <div className = "about-timeline">
@@ -345,6 +454,86 @@ combat erosion and protect biodiversity.</h2>
 
         </div> {/*About Content End*/}
     </div> {/*About Pages End*/}
+
+    {selectedEvent && (
+    <div
+        className="event-modal-overlay"
+        onClick={closeEvent}
+    >
+        <div
+            className="event-modal"
+            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedEvent.title}
+        >
+            {/* Popup Header */}
+            <div className="event-modal-header">
+                <div>
+                    <h2>{selectedEvent.title}</h2>
+                    <p>{selectedEvent.date}</p>
+                </div>
+                <button
+                    className="event-close-button"
+                    onClick={closeEvent}
+                    aria-label="Close popup"
+                >
+                    &times;
+                </button>
+            </div>
+            {/* Popup Main Content */}
+            <div className="event-modal-content">
+                {/* Photo Gallery */}
+                <div className="event-gallery">
+                    <img
+                        src={selectedEvent.photos[activePhotoIndex]}
+                        alt={`${selectedEvent.title} photo ${activePhotoIndex + 1}`}
+                    />
+                    {/* Photo Counter */}
+                    <div className="photo-counter">
+                        Photo {activePhotoIndex + 1} of {selectedEvent.photos.length}
+                    </div>
+                    {/* Navigation Buttons */}
+                    {selectedEvent.photos.length > 1 && (
+                        <>
+                            <button
+                                className="gallery-arrow gallery-prev"
+                                onClick={previousPhoto}
+                                aria-label="Previous photo"
+                            >
+                                &#10094;
+                            </button>
+                            <button
+                                className="gallery-arrow gallery-next"
+                                onClick={nextPhoto}
+                                aria-label="Next photo"
+                            >
+                                &#10095;
+                            </button>
+                        </>
+                    )}
+                </div>
+                {/* Event Details */}
+                <div className="event-details">
+
+                    <h3>Activity Summary & Details</h3>
+
+                    <p>{selectedEvent.description}</p>
+                    
+                    <div className="event-detail-row">
+                        <span>Organizers</span>
+                        <strong>{selectedEvent.organizer}</strong>
+                    </div>
+                    <div className="event-detail-row">
+                        <span>Impact</span>
+                        <strong>{selectedEvent.impact}</strong>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        )}
+
     <div className = "bottom-section">
         <h2>Green Youth</h2>
         <p>© 2024 Green Youth Thailand. Empowering the
@@ -526,7 +715,85 @@ const styles = {
     fontSize: '12px',
     lineHeight: '16px',
     color: '#6D6164'
-  }
+  },
+  timeline_click_to_view: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+
+    height: '48px',
+    width: '100%',
+
+    backgroundColor: '#00000066',
+    paddingLeft: '16px',
+    boxSizing: 'border-box',
+  },
+  timeline_click_to_view_text: {
+      fontWeight: 400,
+      fontSize: 14,
+      color: '#FFFFFF',
+      margin: 0,
+  },
+};
+
+const events = {
+    bkkRanger: {
+        title: "BKK Ranger",
+        date: "August 2022",
+        description:
+            "Engaging urban youth in Bangkok to become climate guardians through hands-on workshops and local activism.",
+        organizer: "Department of Education & BMA Youth Community",
+        impact: "500+ Participants",
+        photos: [Chad, JomQuan, Chad3, Chad4],
+    },
+
+    mangrove: {
+        title: "Mangrove Planting",
+        date: "October 2022",
+        description:
+            "Restoring coastal ecosystems along the Gulf of Thailand to combat erosion and protect biodiversity.",
+        organizer: "Department of Education & BMA Youth Community",
+        impact: "2,000 Saplings",
+        photos: [Assemble, Assemble2, Assemble3, Assemble4],
+    },
+
+    climateCircle: {
+        title: "Youth Climate Circle",
+        date: "Monthly Season",
+        description:
+            "Empower youth in Bangkok through creative spaces, urban innovation workshops, live music performances, and creative showcases —marking a key milestone for youth co-designing a livable city.",
+        organizer: "Department of Education & BMA Youth Community",
+        impact: "350 Participants",
+        photos: [climate_circle, climate_circle2, climate_circle3, climate_circle4],
+    },
+    kids_Day: {
+      title: "Kid's Day",
+      description:
+            "Eco-education through play for the youngest generation of Earth defenders.",
+      organizer: "Department of Education & BMA Youth Community",
+      impact: "80 Kids",
+      photos: [kids_day, kids_day2, kids_day3, kids_day4],
+    },
+    greenify_your_career: {
+      title: "Greenify Your Career",
+      description:
+            "Bridging the gap between students and the burgeoning green economy.",
+      organizer: "Department of Education & BMA Youth Community",
+      impact: "30 Participants",
+      photos: [greenify_career, greenify_career2, greenify_career3],
+    },
+    green_to_go_summit: {
+      title: "Green to Go Summit",
+      description:
+            "Empower youth in Bangkok through creative spaces, urban innovation workshops, live music performances, and creative showcases —marking a key milestone for youth co-designing a livable city.",
+      organizer: "Department of Education & BMA Youth Community",
+      impact: "80 Participants",
+      photos: [gathering, gathering2, gathering3, gathering4],
+    },
 };
 
 
