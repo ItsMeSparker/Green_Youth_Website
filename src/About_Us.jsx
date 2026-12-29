@@ -76,8 +76,8 @@ function About_Us() {
     <>
     <div className="about-page">
         {/* First Section */}
-        <div className="about-intro" style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'left', padding: '40px 20px'}}>
-          <div className="about-intro-copy" style={{width: '600px', textAlign: 'left'}}>
+        <div className="about-intro" style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'left', padding: '40px 80px'}}>
+          <div className="about-intro-copy" style={{width: '1200px', textAlign: 'left'}}>
                 <h1 style={{color: '#005232', fontWeight: 'bold'}}>Our Work in Action</h1>
                 <h3 style={{color: 'black', fontWeight: 200}}> We bridge the gap between climate awareness and meaningful action through youth-led initiatives
                         that inspire, educate, and mobilize communities for a sustainable future.</h3>
