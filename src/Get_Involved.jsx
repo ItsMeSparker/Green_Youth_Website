@@ -38,7 +38,7 @@ function Get_Involved(){
                         <div><img src={Email} className='Email' alt="Email Icon" /></div>
                     </div>
                     <div style = {{flexDirection: 'column'}}>
-                        <h2 style={{color:'#1C1B1B', fontSize: 28, fontWeight: 700, margin: 0}}>hello@greenyouth.org</h2>
+                        <h2 style={{color:'#1C1B1B', fontSize: 28, fontWeight: 700, margin: 0}}>gogreen.greenyouth@gmail.com</h2>
                         <p style = {{color: '#3F4942', fontSize: 14, fontWeight: 600, margin: 0}}>Email Address</p>
                     </div>
                 </div>
